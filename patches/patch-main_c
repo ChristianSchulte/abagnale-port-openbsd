@@ -1,7 +1,7 @@
 Index: main.c
 --- main.c.orig
 +++ main.c
-@@ -37,6 +37,7 @@
+@@ -38,6 +38,7 @@
  #include <signal.h>
  #include <stdlib.h>
  #include <string.h>
@@ -9,7 +9,16 @@ Index: main.c
  
  #define OPTPARSE_IMPLEMENTATION
  #include "optparse.h"
-@@ -104,6 +105,9 @@ bool ticker_exporter;
+@@ -53,6 +54,8 @@
+ #define nitems(a) (sizeof((a)) / sizeof((a)[0]))
+ #endif
+ 
++const char *const malloc_options = "S";
++
+ // mongoose.c
+ extern uint64_t mg_boot_timestamp_ms;
+ 
+@@ -104,6 +107,9 @@ bool ticker_exporter;
  bool verbose;
  struct timespec thread_timeout;
  
@@ -19,7 +28,7 @@ Index: main.c
  struct Array *restrict exchanges;
  struct Array *restrict algorithms;
  struct Array *restrict volatility_windows;
-@@ -114,8 +118,8 @@ int abagnalectl(int argc, char *argv[]);
+@@ -114,8 +120,8 @@ int abagnalectl(int argc, char *argv[]);
  static void terminate(int signum) { terminated = 1; }
  
  static _Noreturn void usage(void) {
@@ -30,7 +39,7 @@ Index: main.c
         String_chars(app_nm));
  
    exit(EXIT_FAILURE);
-@@ -126,6 +130,8 @@ int main(int argc, char *argv[]) {
+@@ -126,6 +132,8 @@ int main(int argc, char *argv[]) {
    char *plotsdir = NULL;
    ticker_exporter = true;
    verbose = false;
@@ -39,7 +48,7 @@ Index: main.c
    struct timespec ts;
    struct optparse options = {0};
    void *const *restrict items;
-@@ -181,12 +187,15 @@ int main(int argc, char *argv[]) {
+@@ -181,12 +189,15 @@ int main(int argc, char *argv[]) {
    optparse_init(&options, argv);
    options.permute = 0;
  
@@ -56,7 +65,7 @@ Index: main.c
      case 'f':
        conffile = options.optarg;
        break;
-@@ -219,13 +228,9 @@ int main(int argc, char *argv[]) {
+@@ -219,13 +230,9 @@ int main(int argc, char *argv[]) {
  
    argv += options.optind;
  
@@ -72,7 +81,7 @@ Index: main.c
    }
  
    app_abagnale = String_cnew(ABAGNALE);
-@@ -278,6 +283,17 @@ int main(int argc, char *argv[]) {
+@@ -278,6 +285,17 @@ int main(int argc, char *argv[]) {
  
    Array_compact(volatility_windows);
  
@@ -90,7 +99,7 @@ Index: main.c
    http_init();
    json_init();
    abagnale_init();
-@@ -334,6 +350,9 @@ int main(int argc, char *argv[]) {
+@@ -334,6 +352,9 @@ int main(int argc, char *argv[]) {
  
    if (!configtest) {
      if (String_equals(app_nm, app_abagnale)) {
@@ -100,7 +109,7 @@ Index: main.c
        r = abagnale(argc - options.optind, argv);
      } else if (String_equals(app_nm, app_abagnalectl)) {
        r = abagnalectl(argc - options.optind, argv);
-@@ -388,6 +407,9 @@ int main(int argc, char *argv[]) {
+@@ -388,6 +409,9 @@ int main(int argc, char *argv[]) {
    string_destroy();
    proc_destroy();
    thread_destroy();

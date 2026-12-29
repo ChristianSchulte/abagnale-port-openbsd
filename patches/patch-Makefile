@@ -1,6 +1,15 @@
 Index: Makefile
 --- Makefile.orig
 +++ Makefile
+@@ -31,7 +31,7 @@ YACC=yacc
+ 
+ # clang-format - A tool to format code
+ #   https://clang.llvm.org/docs/ClangFormat.html
+-FORMAT=clang-format
++FORMAT=clang-format-21
+ 
+ INCLUDES=-I/usr/include
+ INCLUDES+=-I/usr/include/postgresql
 @@ -86,7 +86,7 @@ PROFILE=
  LTO=
  LTO+=-flto=auto
