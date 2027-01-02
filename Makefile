@@ -1,11 +1,11 @@
 COMMENT	=	algorithmic trading system
 
-V	=	0.9919
+V	=	0.9920
 #REVISION	=	0
 PKGNAME	=	abagnale-${V}
 CATEGORIES	= localhost
-DIST_TUPLE	+=	github jDTAUS Abagnale v0/9919 .
-WRKDIST	=	${WRKDIR}/Abagnale-0-9919
+DIST_TUPLE	+=	github jDTAUS Abagnale v0/9920 .
+WRKDIST	=	${WRKDIR}/Abagnale-0-9920
 HOMEPAGE	=	https://github.com/jDTAUS/Abagnale
 MAINTAINER	=	Christian Schulte <cs@schulte.it>
 PERMIT_PACKAGE =	Yes
